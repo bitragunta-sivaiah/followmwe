@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── DEFAULT THEME (aurora) ─────────────────────────────────── */
+:root {
+  --surface:          #0d1117;
+  --surface-raised:   #161b27;
+  --surface-sunken:   #090c12;
+  --surface-overlay:  rgba(22,27,39,0.92);
+  --text-primary:     #e8f4f8;
+  --text-secondary:   #9bb8cc;
+  --text-muted:       #5a7a8e;
+  --text-inverse:     #0d1117;
+  --accent:           #38d7b9;
+  --accent-hover:     #2cbfa4;
+  --border:           rgba(56,215,185,0.12);
+  --border-strong:    rgba(56,215,185,0.35);
+  --brand-50:  #f0fdfb;
+  --brand-100: #ccfbf5;
+  --brand-200: #99f6eb;
+  --brand-300: #5eead9;
+  --brand-400: #38d7b9;
+  --brand-500: #20b5a0;
+  --brand-600: #19917f;
+  --brand-700: #1a7366;
+  --brand-800: #1b5c51;
+  --brand-900: #1a4d44;
+  --bg-mesh:   radial-gradient(ellipse at 20% 30%, rgba(56,215,185,0.08) 0%, transparent 60%),
+               radial-gradient(ellipse at 80% 70%, rgba(130,80,255,0.08) 0%, transparent 60%);
+
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ─── BASE ────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-body), 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ─── TYPOGRAPHY ──────────────────────────────────────────────── */
+.font-display { font-family: var(--font-display), 'DM Serif Display', serif; }
+h1, h2, h3 { font-family: var(--font-display), 'DM Serif Display', serif; }
+
+/* ─── GLASS MORPHISM ──────────────────────────────────────────── */
+.glass {
+  background: var(--surface-overlay);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
+}
+
+.glass-raised {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+/* ─── ACCENT GRADIENT TEXT ────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--brand-300) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── MESH BACKGROUND ─────────────────────────────────────────── */
+.bg-mesh {
+  background: var(--bg-mesh);
+}
+
+/* ─── CARD ────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+
+/* ─── ACCENT BUTTON ───────────────────────────────────────────── */
+.btn-accent {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.btn-accent:active { transform: translateY(0); }
+
+/* ─── INPUT ───────────────────────────────────────────────────── */
+.input {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--text-primary);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent), 0.1);
+}
+.input::placeholder { color: var(--text-muted); }
+
+/* ─── NAV PILL ────────────────────────────────────────────────── */
+.nav-pill-active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+/* ─── SHIMMER LOADING ─────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-raised) 25%,
+    var(--surface-overlay) 50%,
+    var(--surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ─── PROGRESS BAR ────────────────────────────────────────────── */
+.progress-bar {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), var(--brand-300));
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── TASK STATUS COLORS ──────────────────────────────────────── */
+.status-todo       { color: var(--text-muted); }
+.status-in-progress{ color: var(--accent); }
+.status-done       { color: var(--brand-400); text-decoration: line-through; opacity: 0.7; }
+.status-skipped    { color: var(--text-muted); opacity: 0.5; }
+
+/* ─── PRIORITY COLORS ─────────────────────────────────────────── */
+.priority-low      { --p-color: #6ee7b7; }
+.priority-medium   { --p-color: #fcd34d; }
+.priority-high     { --p-color: #fb923c; }
+.priority-critical { --p-color: #f87171; }
+
+/* ─── MOOD PULSE RING ─────────────────────────────────────────── */
+@keyframes mood-ring {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.mood-ring {
+  animation: mood-ring 2s ease-out infinite;
+}
+
+/* ─── MOBILE SAFE AREA ────────────────────────────────────────── */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+/* Hide scrollbar but keep scrollable */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

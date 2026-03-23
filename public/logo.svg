@@ -1,0 +1,61 @@
+<svg width="240" height="80" viewBox="0 0 240 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38d7b9"/>
+      <stop offset="100%" stop-color="#5eead9"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38d7b9"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Icon background circle -->
+  <circle cx="40" cy="40" r="36" fill="#0d1117" stroke="#38d7b920" stroke-width="1"/>
+
+  <!-- Outer dashed orbit ring -->
+  <circle cx="40" cy="40" r="30" fill="none" stroke="#38d7b940" stroke-width="1.2" stroke-dasharray="5 3"/>
+
+  <!-- Tilted inner ellipse orbit -->
+  <ellipse cx="40" cy="40" rx="20" ry="10" fill="none" stroke="#38d7b970" stroke-width="1.4" transform="rotate(-25 40 40)"/>
+
+  <!-- Center "me" core -->
+  <circle cx="40" cy="40" r="7" fill="url(#accentGrad)" filter="url(#glow)"/>
+  <circle cx="40" cy="40" r="4" fill="#0d1117" opacity="0.4"/>
+
+  <!-- Trailing orbit dot 1 -->
+  <circle cx="56" cy="32" r="4" fill="#5eead9" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- Trailing orbit dot 2 (smaller, further) -->
+  <circle cx="24" cy="46" r="2.5" fill="#38d7b9" opacity="0.6"/>
+
+  <!-- Arrow / direction indicator -->
+  <path d="M52 27 L60 22 L56 30" stroke="#38d7b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- "Follow Me" wordmark -->
+  <text
+    x="88" y="36"
+    font-family="Georgia, 'DM Serif Display', serif"
+    font-size="22"
+    font-weight="400"
+    letter-spacing="-0.5"
+    fill="url(#textGrad)"
+  >Follow Me</text>
+
+  <!-- Tagline -->
+  <text
+    x="89" y="54"
+    font-family="'DM Sans', system-ui, sans-serif"
+    font-size="9"
+    font-weight="500"
+    letter-spacing="2.5"
+    fill="#5a7a8e"
+  >YOUR DAY, ELEVATED</text>
+
+  <!-- Accent line under tagline -->
+  <line x1="89" y1="60" x2="180" y2="60" stroke="#38d7b930" stroke-width="0.8"/>
+</svg>

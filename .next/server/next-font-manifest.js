@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\"pages\":{},\"app\":{\"/Users/sivaiah_bitragunta/Downloads/followme/app/layout\":[\"static/media/13971731025ec697-s.p.woff2\",\"static/media/fa3e259cafa8f47e-s.p.woff2\",\"static/media/558ca1a6aa3cb55e-s.p.woff2\"]},\"appUsingSizeAdjust\":true,\"pagesUsingSizeAdjust\":false}"
